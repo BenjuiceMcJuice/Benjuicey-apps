@@ -61,3 +61,16 @@ email. Full write-up: **`docs/feedback-how-it-works.md`**; rules/schema:
   `ALLOWED_ORIGINS` (`worker/wrangler.toml`). Add an origin here **only** for a
   live portfolio app — and use its *real* origin (Dungeon of Montor is on
   `github.io`, not `.pages.dev`).
+
+
+## Backlog
+
+**Status lives in exactly one file: `BACKLOG.md`.** Everywhere else — this file, any doc index,
+every spec — describes what a thing *is*, never what state it is in.
+
+**Update `BACKLOG.md` in the same commit as the work:** close the row you finished, open a row for
+anything you found and are not fixing. That is the whole enforcement mechanism.
+
+Read `BACKLOG.md` first at the start of a session, then `DEVLOG.md`, then the most recent daily log.
+
+Standard: [`Benjuicey-apps/docs/backlog-standard.md`](https://github.com/BenjuiceMcJuice/Benjuicey-apps/blob/main/docs/backlog-standard.md)
