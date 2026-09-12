@@ -2,6 +2,13 @@
 
 Trigrams lock in the ref ID sequences (e.g. `BTL-0001`). Do not change these once submissions exist.
 
+They are also the prefix for backlog IDs, which add a `B` to stay clear of feedback refs:
+`BTL-B1` is a backlog item, `BTL-0001` is a feedback submission. See
+[`backlog-standard.md`](backlog-standard.md).
+
+`PUB`, `RES` and `STM` were added on 2026-09-12 for backlog IDs; those three apps have no
+feedback widget yet, so no submission sequence has started against them.
+
 | Trigram | App | Repo | Description |
 |---------|-----|------|-------------|
 | `BEJ` | Benjuicey Apps | Benjuicey-apps | Portfolio and platform hub |
@@ -12,3 +19,6 @@ Trigrams lock in the ref ID sequences (e.g. `BTL-0001`). Do not change these onc
 | `WDA` | What a Disaster | Whatadisaster | Emergency exercise simulator |
 | `LIT` | AI-Literate | ai-literate | Practical guide to AI |
 | `DOM` | Dungeon of Montor | dungeonofmontor | Roguelike dungeon crawler |
+| `PUB` | Public Disaster | Publicdisaster | Public-facing disaster resource |
+| `RES` | Resilient | resilient | Resilience app |
+| `STM` | Bristol Storm | BristolStorm | U10 basketball club site |
