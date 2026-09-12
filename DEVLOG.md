@@ -1,5 +1,46 @@
 # Devlog — Benjuicey Apps
 
+## 2026-09-12 — A backlog standard for every app
+
+`docs/backlog-standard.md`, plus `BACKLOG.md` in all nine repos that have a DEVLOG.
+
+**The principle: status lives in exactly one file per repo; everywhere else describes what a
+thing *is*, never what state it is in.**
+
+It came out of a measured failure rather than a preference. An audit of BetaLog that morning
+found **six standing claims wrong at once**: `CLAUDE.md` called a module "wired to nothing"
+while three components imported it; two separate docs said a feature was "not yet deployed"
+eight days after it went live; and a backlog row read "built, not deployed" when the thing
+had shipped and the *real* open item — an unconfirmed Worker deploy that may have left push
+reminders dead for a week — was recorded nowhere at all. Branch counts had nearly doubled
+unnoticed, and a heading had said "NEXT" since July while four other things shipped past it.
+
+Every one was cheap to check and none had been, and they all had one cause: the same fact
+written in three places with nothing forcing them to agree. A table alone would not have
+fixed that, which is why the standard leads with the rule and not the format.
+
+**What each repo gets:** `BACKLOG.md` with one table — ID, Item, Kind, Who, State, Blocked on.
+The `Who` column is the one that earns its place: a coding session cannot deploy a Worker,
+look at a screen behind sign-in, or re-date a stale goal, and it was re-reading those rows
+every session. Five kinds, of which **Check** was the one missing everywhere — BetaLog's most
+serious item is a Check, needs two commands and no code, and sat unrecorded for eight days
+because the backlog had nowhere to put "go and find out".
+
+**What makes it stick:** one line in each `CLAUDE.md` — update `BACKLOG.md` in the same commit
+as the work. That is the only enforcement that has ever worked in these repos, because
+`CLAUDE.md` is what every session reads first.
+
+**Two migrations were the real test.** BetaLog's DEVLOG had reached 1,660 lines with the
+backlog two-thirds down and a note near the top telling readers to *search* for it — a file
+admitting its own structure did not work. What a Disaster's had become mostly closed rows
+carrying their own history inline, several hundred words each, with the live items unfindable
+between them; its highest-leverage item (Heather's HHA terminology ruling, which gates a
+third of the app's content) is now the first row.
+
+Trigrams gained `PUB`, `RES` and `STM`, and backlog IDs add a `B` (`BTL-B1`) so they cannot be
+confused with feedback refs (`BTL-0001`).
+
+
 ## 2026-06-21 — Session 1: Feedback infrastructure + admin dashboard
 
 ### What got built
