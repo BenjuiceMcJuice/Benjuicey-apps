@@ -3,6 +3,14 @@
 Guidance for Claude working in this repo. Read this before wiring up new
 integrations (feedback, CORS, notifications, etc.).
 
+## The app standard — how every app is set up
+
+**`docs/app-standard.md`** is the central guide for every Benjuicey app: the repo files each one
+has (CLAUDE.md, BACKLOG, DEVLOG, daily logs, SDLC guide, specs), the default stack, branches and
+the release gate, the shared feedback widget, the Help button and guide, the data honesty copy
+standard, and a new-app checklist. Start any new app from it; compare existing apps against it.
+It links to `docs/backlog-standard.md` and `docs/feedback-standard.md` rather than repeating them.
+
 ## Scope rule: only spend effort on apps that are LIVE on the portfolio
 
 The portfolio page is the source of truth for what's worth working on. An app

@@ -1,5 +1,22 @@
 # Devlog — Benjuicey Apps
 
+## 2026-12-12 — An app standard: one guide for how every app is set up
+
+`docs/app-standard.md`.
+
+RedPark was set up on 2026-12-11 by copying BetaLog by hand — its CLAUDE.md, SDLC guide, help and
+feedback spec and data honesty spec each open with "carried over from BetaLog". That worked, but
+the rules lived only in two app repos. Nothing said which of them were the house standard and
+which were just BetaLog.
+
+The new doc is the layer above the backlog and feedback standards. It covers the files every repo has,
+the default stack, the two-stage branch flow and release gate, version-equals-milestone, the shared
+feedback widget, the HELP chip / sheet / `help.html` pattern, the data honesty copy standard, and a
+new-app checklist. It links to the narrower standards rather than restating them, so no rule is written down twice.
+
+Checking BetaLog and RedPark against it found one gap: BetaLog has no `public/_headers`
+(BEJ-B6). The other three live apps are not compared yet (BEJ-B5).
+
 ## 2026-09-12 — A backlog standard for every app
 
 `docs/backlog-standard.md`, plus `BACKLOG.md` in all nine repos that have a DEVLOG.

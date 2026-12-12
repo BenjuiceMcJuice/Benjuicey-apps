@@ -5,6 +5,7 @@ Every app's own `CLAUDE.md` links back here. If you are recording something that
 follow this — don't invent a per-app scheme.
 
 > **Companion doc:** [`feedback-standard.md`](feedback-standard.md) does the same job for user feedback.
+> **Parent doc:** [`app-standard.md`](app-standard.md) — how every app is set up end to end; this is the tracking part of it.
 > This doc is about *our* outstanding work; that one is about *theirs*.
 
 ---
