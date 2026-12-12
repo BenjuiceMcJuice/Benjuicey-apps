@@ -15,6 +15,7 @@ rendered on the Benjuicey Apps homepage). Currently live there:
 | What a Disaster | `whatadisaster` | https://whatadisaster.uk |
 | AI-Literate | `ai-literate` | https://ai-literate.uk |
 | Dungeon of Montor | `dungeonofmontor` | https://benjuicemcjuice.github.io/dungeonofmontor |
+| RedPark | `redpark` | https://redpark.pages.dev |
 
 **Do NOT spend effort on apps that aren't listed on the portfolio page.**
 Some appIds/trigrams are registered in `worker/src/trigrams.ts` (e.g.

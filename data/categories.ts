@@ -52,6 +52,13 @@ export const categories: Category[] = [
         url: 'https://ai-literate.uk',
         status: 'live',
       },
+      {
+        id: 'redpark',
+        name: 'RedPark',
+        description: 'Keeps a climbing centre\'s car park for climbers. Climbers register their plate at the desk; staff check parked cars from a phone.',
+        url: 'https://redpark.pages.dev',
+        status: 'live',
+      },
     ],
   },
   {

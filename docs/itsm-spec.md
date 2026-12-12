@@ -32,7 +32,7 @@ ITIL as a *shaping vocabulary*, not a compliance regime.
 ### Scope guard
 
 Per [`CLAUDE.md`](../CLAUDE.md), only apps live on the portfolio (`data/categories.ts`)
-count: **BetaLog, What a Disaster, AI-Literate, Dungeon of Montor**, plus the
+count: **BetaLog, What a Disaster, AI-Literate, Dungeon of Montor, RedPark**, plus the
 portfolio itself (`BEJ`). The ITSM backend is app-agnostic (it keys off `appId`/
 trigram like feedback does), so it needs no per-app wiring — but SLAs, dashboards
 and "affected service" reporting should only surface live apps.

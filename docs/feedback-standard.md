@@ -89,5 +89,6 @@ be reached by the 7-day auto-close) are in
 | Dungeon of Montor | `DOM` | ❌ Not yet | To adopt — shared widget |
 | Walk With Me | `WLK` | ❌ Not yet | To adopt — shared widget |
 | IronLog | `IRN` | ❌ Not yet | To adopt — shared widget |
+| RedPark | `RPK` | ✅ Live | Shared widget (`data-app-id="redpark"`) |
 
 _Trigrams are registered in `worker/src/trigrams.ts`; an app appearing there does not mean feedback is wired up yet — this table is the real status._
