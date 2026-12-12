@@ -1,5 +1,8 @@
 # Feedback Standard — All Benjuicey Apps
 
+**Version 1.0.0** · 2026-12-12 · [changelog](#changelog) · versioned as in [`app-standard.md` §0](app-standard.md#0-versions--how-a-change-here-reaches-every-app)
+
+
 **This is the single source of truth for how feedback works across every app Ben builds.**
 Every app's own DEVLOG links back here. If you're adding feedback to an app, follow this — don't invent a new mechanism.
 
@@ -81,6 +84,8 @@ be reached by the 7-day auto-close) are in
 
 ## Adoption status
 
+*When each app first adopted this standard — history, not the current state. The version an app is on now is in the* Benjuicey standards *table in its own `CLAUDE.md` ([app standard §0](app-standard.md#0-versions--how-a-change-here-reaches-every-app)).*
+
 | App | Trigram | Feedback | Mechanism |
 |---|---|---|---|
 | Portfolio (this repo) | `BEJ` (generic) | ✅ Live | Own `/contact` form → Worker, `appId: 'portfolio'` |
@@ -94,3 +99,11 @@ be reached by the 7-day auto-close) are in
 | RedPark | `RPK` | ✅ Live | Shared widget (`data-app-id="redpark"`) |
 
 _Trigrams are registered in `worker/src/trigrams.ts`; an app appearing there does not mean feedback is wired up yet — this table is the real status._
+
+---
+
+## Changelog
+
+| Version | Date | Change | App work |
+|---|---|---|---|
+| 1.0.0 | 2026-12-12 | Versioned from the existing standard — shared widget, uniform schema, four `type` values, status owned by the backend | — |

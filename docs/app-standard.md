@@ -1,5 +1,7 @@
 # App Standard — How Every Benjuicey App Is Set Up
 
+**Version 1.0.0** · 2026-12-12 · [changelog](#changelog)
+
 **This is the one place that says what every app Ben builds must have, and how it is run.** Start a
 new app from this list. Hold an existing app up against it whenever you like — anything an app is
 missing is a `BACKLOG.md` row in that app.
@@ -12,13 +14,62 @@ It sits above two narrower standards and does not repeat them:
 | [`backlog-standard.md`](backlog-standard.md) | How outstanding work is tracked — `BACKLOG.md`, `DEVLOG.md`, daily logs |
 | [`feedback-standard.md`](feedback-standard.md) | How user feedback reaches the shared backend — schema, widget, registration |
 
-Where those two say something, they win; this doc only links to them.
+Where those two say something, they win; this doc only links to them. **All three are versioned
+the same way (§0), and an app declares the version of each that it follows.**
 
 **Where the rules came from.** Almost all of this was learned on BetaLog (`HomeTrainingMcTrainingface`)
 and carried to RedPark by hand on 2026-12-11. Those two repos are the reference implementations —
 when this doc says "as BetaLog does", the file it means is named.
 
 ---
+
+## 0. Versions — how a change here reaches every app
+
+**This repo is the master copy.** The apps carry their own working copies of these rules (their
+`CLAUDE.md`, SDLC guide and specs), because a session in an app reads that app. Versioning is what
+keeps them in step: a change is made here once, gets a new version, and each app is brought up to it.
+
+**Each standard carries a version** — `MAJOR.MINOR.PATCH`, at the top of the doc, with a changelog at
+the bottom saying what changed and **what an app has to do about it**:
+
+| Bump | When | App work |
+|---|---|---|
+| **Patch** `1.0.1` | Wording, examples, links — no rule changes | None. Apps need not record it |
+| **Minor** `1.1.0` | A requirement added or tightened | Each app adopts it |
+| **Major** `2.0.0` | A requirement removed, reversed or restructured | Each app adopts it, and may have to undo something |
+
+Every edit to a standard bumps its version and adds a changelog row in the same commit. A rule
+changed without a version bump is a change no app will ever pick up.
+
+**Each app declares what it follows** — one block in its `CLAUDE.md`, near the top:
+
+```markdown
+## Benjuicey standards
+
+This app follows the central standards in Benjuicey-apps/docs. Versions it is up to date with:
+
+| Standard | Version |
+|---|---|
+| [App standard](https://github.com/BenjuiceMcJuice/Benjuicey-apps/blob/main/docs/app-standard.md) | 1.0.0 |
+| [Backlog standard](https://github.com/BenjuiceMcJuice/Benjuicey-apps/blob/main/docs/backlog-standard.md) | 1.0.0 |
+| [Feedback standard](https://github.com/BenjuiceMcJuice/Benjuicey-apps/blob/main/docs/feedback-standard.md) | 1.0.0 |
+
+Where this file and a standard disagree, the standard wins unless this file says why.
+```
+
+That table is **the one place an app's version is recorded** — not here, not in the DEVLOG. It means
+the app has been checked against that version; any gap it found is an open row in the app's
+`BACKLOG.md`, naming the section (*app standard §2*).
+
+**Releasing a new version of a standard:**
+
+1. Change the standard, bump its version, add the changelog row — one commit here.
+2. In each live app (§7), open a `BACKLOG.md` row: *Adopt app standard 1.1.0 — <the change>*.
+3. Bringing an app up to it is one commit in that app: do the work (or open rows for what is left),
+   update the app's working copies of the rule, change the version in its table, close the row.
+
+**Checking where every app is:** read the *Benjuicey standards* table at the top of each live app's
+`CLAUDE.md`. Any version below the current one here is an app with a row to do.
 
 ## 1. The repo — files every app has from its first commit
 
@@ -148,7 +199,7 @@ an app up, after feedback works.
 
 Do these in order; each is one backlog row in the new app until it is done.
 
-1. Repo with the §1 files — `CLAUDE.md` linking here, `BACKLOG.md`, `DEVLOG.md`, `logs/`, the SDLC
+1. Repo with the §1 files — `CLAUDE.md` with the *Benjuicey standards* table (§0) at the current versions, `BACKLOG.md`, `DEVLOG.md`, `logs/`, the SDLC
    guide, the data honesty and help-and-feedback specs, the brief.
 2. Trigram picked and recorded in [`trigrams.md`](trigrams.md); the app added to the adoption tables
    in the backlog and feedback standards.
@@ -160,14 +211,8 @@ Do these in order; each is one backlog row in the new app until it is done.
 8. HELP chip, Help sheet, `/help.html` (§5).
 9. Added to the portfolio (§7).
 
-## Adoption
+## Changelog
 
-How each live app measures up. A gap is a row in that app's `BACKLOG.md`, not a note here.
-
-| App | Checked against this doc | Notes |
-|---|---|---|
-| BetaLog | 2026-12-12 | The source of nearly every rule here. Gap: no `public/_headers`, so the page and `sw.js` take the host's default caching |
-| RedPark | 2026-12-12 | Started from BetaLog's set-up on 2026-12-11; all of §1–§5 in place |
-| What a Disaster | — | Not yet compared |
-| AI-Literate | — | Not yet compared; uses its own feedback form, which the feedback standard allows |
-| Dungeon of Montor | — | Not yet compared |
+| Version | Date | Change | App work |
+|---|---|---|---|
+| 1.0.0 | 2026-12-12 | First version, from BetaLog and RedPark's set-up | Declare the versions (§0); check against §1–§7 |

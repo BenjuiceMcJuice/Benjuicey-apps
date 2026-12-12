@@ -14,8 +14,15 @@ the default stack, the two-stage branch flow and release gate, version-equals-mi
 feedback widget, the HELP chip / sheet / `help.html` pattern, the data honesty copy standard, and a
 new-app checklist. It links to the narrower standards rather than restating them, so no rule is written down twice.
 
-Checking BetaLog and RedPark against it found one gap: BetaLog has no `public/_headers`
-(BEJ-B6). The other three live apps are not compared yet (BEJ-B5).
+**All three standards are now versioned** (`MAJOR.MINOR.PATCH`, changelog at the foot of each), and
+each app declares the version of each standard it is up to date with in a *Benjuicey standards*
+table near the top of its `CLAUDE.md`. That table is the one place the version is recorded. The
+apps keep their own working copies of the rules, because a session in an app reads that app;
+the version number is what tells you a copy is out of date. A minor or major bump here
+opens an *Adopt x.y.z* row in each live app.
+
+BetaLog and RedPark were checked and declare 1.0.0. The one gap was BetaLog's missing
+`public/_headers` (BTL-B172). The other three live apps are not done yet (BEJ-B5).
 
 ## 2026-09-12 — A backlog standard for every app
 

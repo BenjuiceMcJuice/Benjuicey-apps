@@ -1,5 +1,8 @@
 # Backlog Standard — All Benjuicey Apps
 
+**Version 1.0.0** · 2026-09-12 · [changelog](#changelog) · versioned as in [`app-standard.md` §0](app-standard.md#0-versions--how-a-change-here-reaches-every-app)
+
+
 **This is the single source of truth for how outstanding work is tracked across every app Ben builds.**
 Every app's own `CLAUDE.md` links back here. If you are recording something that still needs doing,
 follow this — don't invent a per-app scheme.
@@ -146,6 +149,8 @@ Corollaries, all of which follow from the principle at the top:
 
 ## Adoption status
 
+*When each app first adopted this standard — history, not the current state. The version an app is on now is in the* Benjuicey standards *table in its own `CLAUDE.md` ([app standard §0](app-standard.md#0-versions--how-a-change-here-reaches-every-app)).*
+
 | App | Trigram | `BACKLOG.md` | Notes |
 |---|---|---|---|
 | BetaLog | `BTL` | ✅ 2026-09-12 | First adopter; the audit that produced this standard |
@@ -160,3 +165,11 @@ Corollaries, all of which follow from the principle at the top:
 | IronLog | `IRN` | — | Single `index.html`, no DEVLOG — nothing to track yet |
 | Walk With Me | `WLK` | — | Single `index.html`, no DEVLOG — nothing to track yet |
 | RedPark | `RPK` | ✅ 2026-12-11 | Started with it |
+
+---
+
+## Changelog
+
+| Version | Date | Change | App work |
+|---|---|---|---|
+| 1.0.0 | 2026-09-12 | First version — `BACKLOG.md`, the six columns, five kinds, the same-commit rule | — |

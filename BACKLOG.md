@@ -20,12 +20,12 @@ their task checklists). This file is the running to-do list. Different jobs.
 |---|---|---|---|---|---|
 | BEJ-B2 | Rate limiting on the feedback Worker to prevent spam | Feature | Session | Ready | — |
 | BEJ-B3 | Confirmation email to the submitter — needs a verified Resend domain | Feature | Session | Blocked | Resend domain |
-| BEJ-B5 | Compare What a Disaster, AI-Literate and Dungeon of Montor against `docs/app-standard.md`; open a row in each app for every gap | Check | Session | Ready | — |
-| BEJ-B6 | BetaLog has no `public/_headers` — open a BetaLog backlog row for it (app standard §2) | Chore | Session | Ready | — |
+| BEJ-B5 | Bring What a Disaster, AI-Literate and Dungeon of Montor to app standard 1.0.0 — add the *Benjuicey standards* table to each `CLAUDE.md`, open a row in each app for every gap | Check | Session | Ready | — |
 
 ## Closed
 
 | ID | Item | Closed |
 |---|---|---|
+| BEJ-B6 | BetaLog's missing `public/_headers` handed to BetaLog as BTL-B172; BetaLog and RedPark declare standard 1.0.0 | 2026-12-12 |
 | BEJ-B4 | Roll the backlog standard into new apps — now step 1–2 of the new-app checklist in `docs/app-standard.md` | 2026-12-12 |
 | BEJ-B1 | `RESEND_API_KEY` is set — RedPark's first submission (RPK-0001) arrived by email | 2026-12-12 |
