@@ -18,7 +18,12 @@ their task checklists). This file is the running to-do list. Different jobs.
 
 | ID | Item | Kind | Who | State | Blocked on |
 |---|---|---|---|---|---|
-| BEJ-B1 | Set a real `RESEND_API_KEY` — feedback notification emails are dormant | Chore | **Ben** | Ready | — |
 | BEJ-B2 | Rate limiting on the feedback Worker to prevent spam | Feature | Session | Ready | — |
-| BEJ-B3 | Confirmation email to the submitter — needs a verified Resend domain | Feature | Session | Blocked | BEJ-B1 |
+| BEJ-B3 | Confirmation email to the submitter — needs a verified Resend domain | Feature | Session | Blocked | Resend domain |
 | BEJ-B4 | Roll the backlog standard into new apps as they are created | Chore | Session | Ready | — |
+
+## Closed
+
+| ID | Item | Closed |
+|---|---|---|
+| BEJ-B1 | `RESEND_API_KEY` is set — RedPark's first submission (RPK-0001) arrived by email | 2026-12-12 |
