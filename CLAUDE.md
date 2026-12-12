@@ -22,7 +22,7 @@ rendered on the Benjuicey Apps homepage). Currently live there:
 | BetaLog | `betalog` | https://betalog.co.uk |
 | What a Disaster | `whatadisaster` | https://whatadisaster.uk |
 | AI-Literate | `ai-literate` | https://ai-literate.uk |
-| Dungeon of Montor | `dungeonofmontor` | https://benjuicemcjuice.github.io/dungeonofmontor |
+| Dungeon of Montor | `dungeonofmontor` | https://dungeonofmontor.pages.dev |
 | RedPark | `redpark` | https://redpark.pages.dev |
 
 **Do NOT spend effort on apps that aren't listed on the portfolio page.**
@@ -68,8 +68,8 @@ email. Full write-up: **`docs/feedback-how-it-works.md`**; rules/schema:
   *secrets* are still set in the Cloudflare dashboard, not in CI.
 - A browser submission only reaches the Worker if the app's origin is in
   `ALLOWED_ORIGINS` (`worker/wrangler.toml`). Add an origin here **only** for a
-  live portfolio app — and use its *real* origin (Dungeon of Montor is on
-  `github.io`, not `.pages.dev`).
+  live portfolio app — and use its *real* origin (Dungeon of Montor moved from
+  `github.io` to `dungeonofmontor.pages.dev` on 2026-09-30).
 
 
 ## Backlog

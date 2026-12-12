@@ -71,7 +71,7 @@ export const categories: Category[] = [
         id: 'dungeonofmontor',
         name: 'Dungeon of Montor',
         description: 'A roguelike dungeon crawler where you raid a hoarder\'s home. Built in a weekend. Still works.',
-        url: 'https://benjuicemcjuice.github.io/dungeonofmontor',
+        url: 'https://dungeonofmontor.pages.dev',
         status: 'live',
       },
     ],

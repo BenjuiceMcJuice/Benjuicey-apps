@@ -19,7 +19,7 @@ ADMIN_EMAIL = "benjuice.apps@gmail.com"
 # it spam-filters every server-side POST from the Worker, so no email ever
 # fires (see DEVLOG 2026-07-14 session 2). Resend replaces it.
 # Update ALLOWED_ORIGINS once your Cloudflare Pages URL is known
-ALLOWED_ORIGINS = "https://benjuicey-apps.pages.dev,http://localhost:3000,http://localhost:5173,https://aisense.pages.dev,https://ai-literate.pages.dev,https://ai-literate.uk,https://www.ai-literate.uk,https://whatadisaster.pages.dev,https://whatadisaster.uk,https://www.whatadisaster.uk,https://betalog.co.uk,https://www.betalog.co.uk,https://betalog.pages.dev,https://redpark.pages.dev"
+ALLOWED_ORIGINS = "https://benjuicey-apps.pages.dev,http://localhost:3000,http://localhost:5173,https://aisense.pages.dev,https://ai-literate.pages.dev,https://ai-literate.uk,https://www.ai-literate.uk,https://whatadisaster.pages.dev,https://whatadisaster.uk,https://www.whatadisaster.uk,https://betalog.co.uk,https://www.betalog.co.uk,https://betalog.pages.dev,https://redpark.pages.dev,https://dungeonofmontor.pages.dev"
 
 # Set these secrets via the CLI (run once each):
 #   wrangler secret put GOOGLE_SERVICE_ACCOUNT_JSON
