@@ -1,6 +1,6 @@
 # Backlog Standard — All Benjuicey Apps
 
-**Version 1.0.0** · 2026-09-12 · [changelog](#changelog) · versioned as in [`app-standard.md` §0](app-standard.md#0-versions--how-a-change-here-reaches-every-app)
+**Version 1.0.1** · 2026-12-13 · [changelog](#changelog) · versioned as in [`app-standard.md` §0](app-standard.md#0-versions--how-a-change-here-reaches-every-app)
 
 
 **This is the single source of truth for how outstanding work is tracked across every app Ben builds.**
@@ -165,6 +165,7 @@ Corollaries, all of which follow from the principle at the top:
 | IronLog | `IRN` | — | Single `index.html`, no DEVLOG — nothing to track yet |
 | Walk With Me | `WLK` | — | Single `index.html`, no DEVLOG — nothing to track yet |
 | RedPark | `RPK` | ✅ 2026-12-11 | Started with it |
+| Drive Me Crazy | `DRV` | ✅ 2026-12-13 | Started with it; repo `driveMeCrazy` |
 
 ---
 
@@ -172,4 +173,5 @@ Corollaries, all of which follow from the principle at the top:
 
 | Version | Date | Change | App work |
 |---|---|---|---|
+| 1.0.1 | 2026-12-13 | Adoption table: Drive Me Crazy | None |
 | 1.0.0 | 2026-09-12 | First version — `BACKLOG.md`, the six columns, five kinds, the same-commit rule | — |
