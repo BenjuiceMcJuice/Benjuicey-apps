@@ -10,7 +10,7 @@ They are also the prefix for backlog IDs, which add a `B` to stay clear of feedb
 feedback widget yet, so no submission sequence has started against them.
 
 `DRV` was added on 2026-12-13 for backlog IDs. It is not in the Worker's `trigrams.ts` yet — that
-waits for the app's name (its `appId`) and a live origin.
+waits for a live origin (`appId` will be `drivemecrazy`).
 
 | Trigram | App | Repo | Description |
 |---------|-----|------|-------------|
@@ -26,4 +26,4 @@ waits for the app's name (its `appId`) and a live origin.
 | `RES` | Resilient | resilient | Resilience app |
 | `STM` | Bristol Storm | BristolStorm | U10 basketball club site |
 | `RPK` | RedPark | RedPark | Car park check for a climbing centre |
-| `DRV` | DriveMcDriveface (working title) | driveMeCrazy | Driving smoothness PWA for a dash cradle |
+| `DRV` | Drive Me Crazy | driveMeCrazy | Driving smoothness PWA for a dash cradle |

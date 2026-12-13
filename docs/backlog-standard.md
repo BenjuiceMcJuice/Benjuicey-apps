@@ -165,7 +165,7 @@ Corollaries, all of which follow from the principle at the top:
 | IronLog | `IRN` | — | Single `index.html`, no DEVLOG — nothing to track yet |
 | Walk With Me | `WLK` | — | Single `index.html`, no DEVLOG — nothing to track yet |
 | RedPark | `RPK` | ✅ 2026-12-11 | Started with it |
-| DriveMcDriveface | `DRV` | ✅ 2026-12-13 | Started with it; repo `driveMeCrazy` |
+| Drive Me Crazy | `DRV` | ✅ 2026-12-13 | Started with it; repo `driveMeCrazy` |
 
 ---
 
@@ -173,5 +173,5 @@ Corollaries, all of which follow from the principle at the top:
 
 | Version | Date | Change | App work |
 |---|---|---|---|
-| 1.0.1 | 2026-12-13 | Adoption table: DriveMcDriveface | None |
+| 1.0.1 | 2026-12-13 | Adoption table: Drive Me Crazy | None |
 | 1.0.0 | 2026-09-12 | First version — `BACKLOG.md`, the six columns, five kinds, the same-commit rule | — |
