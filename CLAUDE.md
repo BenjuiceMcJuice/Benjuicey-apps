@@ -24,6 +24,7 @@ rendered on the Benjuicey Apps homepage). Currently live there:
 | AI-Literate | `ai-literate` | https://ai-literate.uk |
 | Dungeon of Montor | `dungeonofmontor` | https://dungeonofmontor.pages.dev |
 | RedPark | `redpark` | https://redpark.pages.dev |
+| Drive Me Crazy | `drivemecrazy` | https://drivemecrazy-97j.pages.dev |
 
 **Do NOT spend effort on apps that aren't listed on the portfolio page.**
 Some appIds/trigrams are registered in `worker/src/trigrams.ts` (e.g.
