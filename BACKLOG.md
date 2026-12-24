@@ -21,6 +21,7 @@ their task checklists). This file is the running to-do list. Different jobs.
 | BEJ-B2 | Rate limiting on the feedback Worker to prevent spam | Feature | Session | Ready | — |
 | BEJ-B3 | Confirmation email to the submitter — needs a verified Resend domain | Feature | Session | Blocked | Resend domain |
 | BEJ-B7 | Bring AI-Literate to app standard 1.0.0 — the *Benjuicey standards* table in its `CLAUDE.md`, a row in its backlog for every gap. Left out on 2026-12-12 by Ben's choice | Check | Session | Ready | — |
+| BEJ-B8 | Drive Me Crazy's feedback — once its first submission (DRV-0001) arrives, mark it live in `docs/feedback-standard.md` | Check | Session | Blocked | Drive Me Crazy's release (its DRV-B18) |
 
 ## Closed
 

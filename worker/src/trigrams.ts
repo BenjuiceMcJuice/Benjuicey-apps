@@ -8,6 +8,7 @@ export const TRIGRAMS: Record<string, string> = {
   dungeonofmontor: 'DOM',
   benmed: 'MED',
   redpark: 'RPK',
+  drivemecrazy: 'DRV',
 }
 
 export const APP_NAMES: Record<string, string> = {
@@ -20,6 +21,7 @@ export const APP_NAMES: Record<string, string> = {
   dungeonofmontor: 'Dungeon of Montor',
   benmed: 'BenMed',
   redpark: 'RedPark',
+  drivemecrazy: 'Drive Me Crazy',
 }
 
 export function getTrigram(appId: string): string | null {
