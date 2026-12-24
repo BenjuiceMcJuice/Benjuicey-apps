@@ -1,0 +1,5 @@
+# Always check for a new version, so a release reaches the installed app on next open.
+/admin-sw.js
+  Cache-Control: no-cache
+/admin.webmanifest
+  Cache-Control: no-cache

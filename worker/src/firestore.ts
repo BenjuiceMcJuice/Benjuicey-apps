@@ -173,3 +173,68 @@ export async function commitSubmissionUpdates(
   })
   if (!res.ok) throw new Error(`Batch update failed: ${await res.text()}`)
 }
+
+// ─── generic document helpers ────────────────────────────────────────
+// Used by ./push.ts for the small `config` and `pushSubscriptions`
+// collections. Submissions keep their own functions above.
+
+export async function getDocument(
+  projectId: string, token: string, collection: string, id: string,
+): Promise<Record<string, unknown> | null> {
+  const res = await fetch(`${BASE}/${docName(projectId, collection, id)}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+  if (res.status === 404) return null
+  if (!res.ok) throw new Error(`Get ${collection}/${id}: ${await res.text()}`)
+  return fromDoc((await res.json()) as Record<string, unknown>)
+}
+
+/** Creates a document, or returns `false` if one already has that id. */
+export async function createDocument(
+  projectId: string, token: string, collection: string, id: string,
+  data: Record<string, unknown>,
+): Promise<boolean> {
+  const res = await fetch(`${BASE}/${docName(projectId, collection)}?documentId=${encodeURIComponent(id)}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: toDoc('', data).fields }),
+  })
+  if (res.status === 409) return false
+  if (!res.ok) throw new Error(`Create ${collection}/${id}: ${await res.text()}`)
+  return true
+}
+
+/** Writes a whole document, replacing whatever was there. */
+export async function setDocument(
+  projectId: string, token: string, collection: string, id: string,
+  data: Record<string, unknown>,
+): Promise<void> {
+  const name = docName(projectId, collection, id)
+  const res = await fetch(`${BASE}/${name}`, {
+    method: 'PATCH',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(toDoc(name, data)),
+  })
+  if (!res.ok) throw new Error(`Set ${collection}/${id}: ${await res.text()}`)
+}
+
+export async function deleteDocument(
+  projectId: string, token: string, collection: string, id: string,
+): Promise<void> {
+  const res = await fetch(`${BASE}/${docName(projectId, collection, id)}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${token}` },
+  })
+  if (!res.ok && res.status !== 404) throw new Error(`Delete ${collection}/${id}: ${await res.text()}`)
+}
+
+export async function listDocuments(
+  projectId: string, token: string, collection: string,
+): Promise<Record<string, unknown>[]> {
+  const res = await fetch(`${BASE}/${docName(projectId, collection)}?pageSize=100`, {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+  if (!res.ok) throw new Error(`List ${collection}: ${await res.text()}`)
+  const body = (await res.json()) as { documents?: Record<string, unknown>[] }
+  return (body.documents ?? []).map(fromDoc)
+}

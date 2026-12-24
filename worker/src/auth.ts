@@ -3,7 +3,7 @@ interface ServiceAccount {
   private_key: string
 }
 
-function base64url(input: ArrayBuffer | string): string {
+export function base64url(input: ArrayBuffer | string): string {
   const bytes =
     typeof input === 'string'
       ? new TextEncoder().encode(input)

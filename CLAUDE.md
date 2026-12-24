@@ -51,6 +51,11 @@ email. Full write-up: **`docs/feedback-how-it-works.md`**; rules/schema:
   them on; placeholders are ignored). Formspree was tried and retired — it
   spam-filters the Worker's server-side POSTs so no email ever fires (see
   DEVLOG 2026-07-14 session 2). Resend is the supported path.
+- **Phone alerts** (Web Push) go out alongside the email, from
+  `worker/src/push.ts` to every device that turned them on in `/admin`, which
+  installs as the "Tech Support" app. The signing keys are generated into
+  Firestore at `config/vapid`; deleting that document breaks every device's
+  alerts. How to turn them on: `docs/feedback-how-it-works.md`.
 - **Ticket statuses and closure codes live in one file: `lib/status.ts`** —
   imported by both the Worker and the `/admin` dashboard, so never hardcode
   either string in either place. The lifecycle is `new` → `in-progress` /
