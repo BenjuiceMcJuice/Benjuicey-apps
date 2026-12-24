@@ -24,6 +24,7 @@ import {
   statusLabel,
   takesClosureCode,
 } from '@/lib/status'
+import { PushAlerts } from '@/components/PushAlerts'
 
 const API = process.env.NEXT_PUBLIC_FEEDBACK_API_URL!
 
@@ -464,6 +465,8 @@ export default function Admin() {
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc')
   // The ticket whose detail sheet is up, by ref — `null` when none is.
   const [openRef, setOpenRef] = useState<string | null>(null)
+  // A ticket asked for by tapping a phone alert, until it's loaded and opened.
+  const [wantedRef, setWantedRef] = useState<string | null>(null)
   const [editNotes, setEditNotes] = useState<Record<string, string>>({})
   const [saving, setSaving] = useState<string | null>(null)
   // Refs the user has ticked for bulk actions.
@@ -519,6 +522,33 @@ export default function Admin() {
     const saved = sessionStorage.getItem('admin-pw')
     if (saved) { setAuthed(true); fetchSubmissions(saved) }
   }, [fetchSubmissions])
+
+  // A phone alert opens its ticket: via `?ref=` when it launched the console,
+  // or a message from admin-sw.js when the console was already open.
+  useEffect(() => {
+    const ref = new URLSearchParams(window.location.search).get('ref')
+    if (ref) {
+      setWantedRef(ref)
+      // Dropped from the URL so a later reload doesn't reopen it.
+      window.history.replaceState(null, '', window.location.pathname)
+    }
+    if (!('serviceWorker' in navigator)) return
+    const onMessage = (e: MessageEvent) => {
+      if (e.data?.type !== 'open-ticket') return
+      setWantedRef(e.data.ref)
+      const pw = sessionStorage.getItem('admin-pw')
+      if (pw) fetchSubmissions(pw)
+    }
+    navigator.serviceWorker.addEventListener('message', onMessage)
+    return () => navigator.serviceWorker.removeEventListener('message', onMessage)
+  }, [fetchSubmissions])
+
+  useEffect(() => {
+    if (wantedRef && submissions.some(s => s.ref === wantedRef)) {
+      setOpenRef(wantedRef)
+      setWantedRef(null)
+    }
+  }, [wantedRef, submissions])
 
   // While the sheet is up: escape closes it, and the page behind it stops
   // scrolling — otherwise a touch drag that misses the sheet scrolls the
@@ -812,6 +842,8 @@ export default function Admin() {
               className="form-input"
               type="password"
               id="pw"
+              // Lets the phone fill it in with Face ID.
+              autoComplete="current-password"
               value={password}
               onChange={e => setPassword(e.target.value)}
               autoFocus
@@ -849,6 +881,8 @@ export default function Admin() {
           </button>
         </div>
       </div>
+
+      <PushAlerts />
 
       {/* Toolbar: views (with their counts) + filter meta */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>

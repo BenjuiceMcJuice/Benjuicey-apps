@@ -3,6 +3,10 @@ import { createSubmission, listSubmissions, updateSubmission, SubmissionUpdate }
 import { sendConfirmation, sendAdminNotification } from './email'
 import { getTrigram, APP_NAMES } from './trigrams'
 import { WIDGET_JS } from './widget'
+import {
+  getVapidPublicKey, parseSubscription, removeSubscription, saveSubscription,
+  sendPush, submissionPayload,
+} from './push'
 import { runStatusSweep } from './sweep'
 import {
   AUTO_CLOSE_DAYS, SELECTABLE_CLOSURE_CODES, SETTABLE_STATUSES,
@@ -33,7 +37,7 @@ function authToken(env: Env): Promise<string> {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const origin = request.headers.get('Origin') ?? ''
     const cors = corsHeaders(origin, env.ALLOWED_ORIGINS)
     const url = new URL(request.url)
@@ -88,6 +92,15 @@ export default {
           resolvedAt: null, closedAt: null, autoClosed: null,
         })
 
+        // Push to Ben's phone, alongside the email. Also best-effort, and run
+        // after the response so the submitter isn't kept waiting on it.
+        ctx.waitUntil(
+          sendPush(env.FIRESTORE_PROJECT_ID, token, submissionPayload({
+            ref, appName: APP_NAMES[appId.toLowerCase()] ?? appId, type: type ?? 'general',
+            name: name.trim(), message: message.trim(),
+          })).catch(err => console.error('push send failed (submission still saved)', err)),
+        )
+
         // Emails are best-effort — a failure here must NOT fail a submission
         // that has already been written to Firestore.
         try {
@@ -124,6 +137,44 @@ export default {
         return new Response(JSON.stringify({ error: 'Unauthorized' }), {
           status: 401, headers: { ...cors, 'Content-Type': 'application/json' },
         })
+      }
+    }
+
+    // ── /admin/push/* — phone alerts ───────────────────────────────
+    // Turned on and off per device from the dashboard; see ./push.ts.
+    if (url.pathname.startsWith('/admin/push/')) {
+      const reply = (status: number, body: unknown) => new Response(JSON.stringify(body), {
+        status, headers: { ...cors, 'Content-Type': 'application/json' },
+      })
+      const route = `${request.method} ${url.pathname.slice('/admin/push/'.length)}`
+      try {
+        const project = env.FIRESTORE_PROJECT_ID
+        if (route === 'GET key') {
+          return reply(200, { publicKey: await getVapidPublicKey(project, await authToken(env)) })
+        }
+        if (route === 'POST subscribe') {
+          const sub = parseSubscription(await request.json().catch(() => null))
+          if (!sub) return reply(400, { error: 'Not a valid push subscription' })
+          await saveSubscription(project, await authToken(env), sub)
+          return reply(200, { success: true })
+        }
+        if (route === 'POST unsubscribe' || route === 'POST test') {
+          const body = (await request.json().catch(() => null)) as { endpoint?: unknown } | null
+          if (typeof body?.endpoint !== 'string') return reply(400, { error: 'Missing endpoint' })
+          const token = await authToken(env)
+          if (route === 'POST unsubscribe') {
+            await removeSubscription(project, token, body.endpoint)
+            return reply(200, { success: true })
+          }
+          // Only the device that asked, so the answer is about that device.
+          return reply(200, await sendPush(project, token, {
+            title: 'Tech Support', body: 'Test alert. New feedback will show up like this.',
+          }, body.endpoint))
+        }
+        return reply(404, { error: 'Not found' })
+      } catch (err) {
+        console.error(err)
+        return reply(500, { error: 'Internal server error' })
       }
     }
 

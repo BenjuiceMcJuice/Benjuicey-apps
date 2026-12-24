@@ -427,6 +427,18 @@
     }
   }
 
+  /* Phone alert controls, one line under the header (wraps on a phone). The
+     page's 60px section gap would strand it, hence the negative margins. */
+  .push-alerts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: -32px 0;
+    font-size: 18px;
+    color: var(--color-text);
+  }
+
   /* ─── ticket sheet ─── */
   /* The per-ticket form used to expand inline *inside* the table's horizontal
      scroller, so on a phone it laid out at the grid's 1040px min-width and

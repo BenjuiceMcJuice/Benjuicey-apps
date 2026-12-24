@@ -17,9 +17,16 @@ const vt323 = VT323({
   display: 'swap',
 })
 
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+
 export const metadata: Metadata = {
   title: "Benjuicey's Apps",
   description: 'A collection of apps, tools, and experiments made by Benjuicey.',
+  // Drawn by scripts/make-icons.py
+  icons: {
+    icon: `${base}/icons/favicon-32.png`,
+    apple: `${base}/icons/apple-touch-icon.png`,
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

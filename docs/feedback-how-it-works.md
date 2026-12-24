@@ -6,7 +6,7 @@ Plain-English explanation of what happens when someone submits feedback from any
 
 ## The one-paragraph version
 
-A user fills in a feedback form in any app (or the portfolio). Their browser sends it to one shared Cloudflare Worker. The Worker gives it a reference number (e.g. `WDA-0001`), saves it to one shared Firestore database, and returns the reference so the user sees "logged as WDA-0001". You read everything back in one place — the admin dashboard on the portfolio site. **Nothing pushes a notification to you** — you (or a scheduled Claude task) pull the list when you want to review it.
+A user fills in a feedback form in any app (or the portfolio). Their browser sends it to one shared Cloudflare Worker. The Worker gives it a reference number (e.g. `WDA-0001`), saves it to one shared Firestore database, and returns the reference so the user sees "logged as WDA-0001". You read everything back in one place — the admin dashboard on the portfolio site. Each new submission also sends you an email and an alert on your phone (see *Emails & notifications* below).
 
 ---
 
@@ -39,6 +39,8 @@ Firestore transaction (atomic — all or nothing):
 Worker returns { success: true, ref: "WDA-0001" }
         │
         ├──▶ Widget shows the user "logged as WDA-0001"
+        │
+        ├──▶ Push alert to every device Ben has turned alerts on for
         │
         ├──▶ Admin notification email to Ben (Resend, once a real
         │    RESEND_API_KEY is set — see "Emails & notifications" below)
@@ -237,6 +239,25 @@ Notifications go through **Resend**, an email API built for server-side sending.
 - **Confirmation email to the submitter** (`sendConfirmation`, Resend) — a "got your message, ref WDA-0001" reply, sent only if they left an email. Needs a **verified domain** on Resend (the `onboarding@resend.dev` test sender can't email arbitrary recipients), so it stays off until that's done.
 - **No spam/rate limiting yet.** Anyone can POST to `/submit`. Fine at current volume; if abused, add Cloudflare rate limiting or Turnstile in front of the Worker.
 
+### Phone alerts (Web Push)
+
+The admin dashboard installs as an app called **Tech Support**, and each device can turn on alerts for new feedback. Alerts run alongside the email and are best-effort in the same way.
+
+**Turning them on (iPhone, iOS 16.4 or later):**
+
+1. In Safari, open `https://benjuicey-apps.pages.dev/admin`, then **Share → Add to Home Screen**. iOS only allows alerts for an app opened from the Home Screen, so a browser tab can't do it.
+2. Open **Tech Support** from the Home Screen and log in.
+3. Tap **turn on**, allow notifications, then **send a test**.
+
+Tapping an alert opens that ticket (after logging in, if the app had been closed).
+
+**How it works:** the browser gives the dashboard a subscription (an address plus encryption keys), which is saved to Firestore under `pushSubscriptions`, one document per device. On each submission `worker/src/push.ts` encrypts the alert for each device and posts it to Apple's (or Google's) push service, which wakes `public/admin-sw.js` to show it. A device that has gone is dropped the next time a push to it fails.
+
+- **No secret to set.** The signing key pair is made on first use and kept in Firestore at `config/vapid`. Don't delete it: every device would have to turn alerts off and on again.
+- **Alerts show the sender's name and the start of the message**, so they're readable on a lock screen unless previews are hidden in iOS settings.
+- **Endpoints** (all need the admin password): `GET /admin/push/key`, and `POST /admin/push/subscribe`, `/unsubscribe` and `/test`.
+- **The icon** is drawn by `scripts/make-icons.py`. iOS keeps the icon it had at install, so a new one needs the app removed and added again.
+
 ### Turning email on (Resend)
 
 1. Create a [Resend](https://resend.com) account. **Sign up with the email you want notifications to land in** (`benjuice.apps@gmail.com` — it already matches `ADMIN_EMAIL`) — in test mode the `onboarding@resend.dev` sender can only deliver to that account's own address.
@@ -341,6 +362,8 @@ You can have this run automatically (say, every Monday morning) so a categorised
 | Ref numbering + Firestore reads/writes | `worker/src/firestore.ts` |
 | Trigram registry (appId → trigram, app names) | `worker/src/trigrams.ts` |
 | Notification + confirmation emails (Resend) | `worker/src/email.ts` |
+| Phone alerts: keys, encryption, sending | `worker/src/push.ts` |
+| Phone alerts: on/off controls, service worker | `components/PushAlerts.tsx`, `public/admin-sw.js` |
 | Allowed origins (CORS) + config | `worker/wrangler.toml` |
 | Embeddable widget served at `/widget.js` | `worker/src/widget.ts` |
 | Admin dashboard UI | `app/admin/page.tsx` |

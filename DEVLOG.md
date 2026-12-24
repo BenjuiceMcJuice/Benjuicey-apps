@@ -1,5 +1,28 @@
 # Devlog — Benjuicey Apps
 
+## 2026-12-24 — Phone alerts, and the fault console as an app
+
+New feedback now sends an alert to Ben's phone as well as the email, and `/admin` installs to the
+Home Screen as **Tech Support** with a pixel-art icon (a CRT in a support headset). The two go
+together: iOS only allows Web Push for a web app opened from the Home Screen.
+
+**Decisions**
+
+- **Web Push from the existing Worker**, not a third-party alert app. Nothing new to sign up for, and
+  an alert can open its own ticket. The encryption is written on WebCrypto (`worker/src/push.ts`)
+  because the `web-push` package needs Node.
+- **The signing keys make themselves.** They're generated on first use into Firestore (`config/vapid`),
+  which only the Worker can read. A Worker secret would have been the usual home, but it meant
+  generating a key pair and pasting it into Cloudflare, which isn't a phone job.
+- **Only `/admin` links the manifest.** On the public pages it would give visitors an app that opens
+  on an admin login. The icon itself is site-wide.
+- **The password still isn't stored on the phone.** iOS clears the session when it closes the app, so an
+  alert can land on the login screen first. The field is marked for autofill, so Face ID can fill it.
+
+**Tested** with the Worker in Cloudflare's local runtime, against stand-ins for Firestore and the push
+service: payloads were decrypted by a separate library and the signatures checked, and the console was
+driven in Chromium. **Not tested:** a real iPhone or Apple's push service (BEJ-B10).
+
 ## 2026-12-12 — An app standard: one guide for how every app is set up
 
 `docs/app-standard.md`.
