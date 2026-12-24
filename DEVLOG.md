@@ -21,7 +21,8 @@ together: iOS only allows Web Push for a web app opened from the Home Screen.
 
 **Tested** with the Worker in Cloudflare's local runtime, against stand-ins for Firestore and the push
 service: payloads were decrypted by a separate library and the signatures checked, and the console was
-driven in Chromium. **Not tested:** a real iPhone or Apple's push service (BEJ-B10).
+driven in Chromium. After release, Ben confirmed it works on the iPhone, through Apple's push service
+(BEJ-B10).
 
 ## 2026-12-12 — An app standard: one guide for how every app is set up
 
