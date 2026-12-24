@@ -59,6 +59,13 @@ export const categories: Category[] = [
         url: 'https://redpark.pages.dev',
         status: 'live',
       },
+      {
+        id: 'drivemecrazy',
+        name: 'Drive Me Crazy',
+        description: 'Shows how smoothly the car is being driven, as a green, amber or red dot on a phone in a dash cradle. Trips stay on your phone.',
+        url: 'https://drivemecrazy-97j.pages.dev',
+        status: 'live',
+      },
     ],
   },
   {
