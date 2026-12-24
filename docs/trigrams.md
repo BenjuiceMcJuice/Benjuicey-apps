@@ -9,8 +9,8 @@ They are also the prefix for backlog IDs, which add a `B` to stay clear of feedb
 `PUB`, `RES` and `STM` were added on 2026-09-12 for backlog IDs; those three apps have no
 feedback widget yet, so no submission sequence has started against them.
 
-`DRV` was added on 2026-12-13 for backlog IDs. It is not in the Worker's `trigrams.ts` yet — that
-waits for a live origin (`appId` will be `drivemecrazy`).
+`DRV` was added on 2026-12-13 for backlog IDs, and to the Worker's `trigrams.ts` on 2026-12-24
+(`appId` `drivemecrazy`).
 
 | Trigram | App | Repo | Description |
 |---------|-----|------|-------------|
